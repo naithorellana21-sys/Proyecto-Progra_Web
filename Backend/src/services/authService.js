@@ -12,22 +12,58 @@ const generarToken = (usuario) =>
   );
 
 const registrar = async (datos) => {
-  // 1. Sacar nombres, apellidos, correo, numeroCuenta, carreraId y contrasena de "datos"
-  // 2. Si falta alguno, lanzar: throw new ErrorApp('mensaje', 400)
-  // 3. Validar que la contraseña tenga mínimo 8 caracteres
-  // 4. Buscar la carrera con Carrera.findById; si no existe o no está activa, error 400
-  // 5. Generar el hash: await bcrypt.hash(contrasena, 10)
-  // 6. Crear el usuario con Usuario.create({... contrasenaHash, rol: 'estudiante' })
-  // 7. Devolver { usuario, token: generarToken(usuario) }
+  const { nombres, apellidos, correo, numeroCuenta, carreraId, contrasena } = datos || {};
+
+  if (!nombres || !apellidos || !correo || !numeroCuenta || !carreraId || !contrasena) {
+    throw new ErrorApp('Todos los campos son obligatorios', 400);
+  }
+
+  const correoLimpio = String(correo).toLowerCase().trim();
+  if (!/^\S+@\S+\.\S+$/.test(correoLimpio)) {
+    throw new ErrorApp('El correo no tiene un formato válido', 400);
+  }
+
+  if (String(contrasena).length < 8) {
+    throw new ErrorApp('La contraseña debe tener al menos 8 caracteres', 400);
+  }
+
+  const carrera = await Carrera.findById(carreraId);
+  if (!carrera || carrera.estado !== 'activo') {
+    throw new ErrorApp('La carrera seleccionada no existe o no está activa', 400);
+  }
+
+  const contrasenaHash = await bcrypt.hash(String(contrasena), 10);
+
+  const usuario = await Usuario.create({
+    nombres,
+    apellidos,
+    correo: correoLimpio,
+    numeroCuenta,
+    carreraId,
+    contrasenaHash,
+    rol: 'estudiante'
+  });
+
+  return { usuario, token: generarToken(usuario) };
 };
 
-const iniciarSesion = async ({ correo, contrasena }) => {
-  // 1. Si falta correo o contraseña, error 400
-  // 2. Buscar el usuario por correo (en minúsculas y sin espacios)
-  // 3. Si no existe, o la contraseña no coincide (bcrypt.compare), error 401
-  //    con el MISMO mensaje en ambos casos: 'Credenciales incorrectas'
-  // 4. Si usuario.estado no es 'activo', error 403
-  // 5. Devolver { usuario, token: generarToken(usuario) }
+const iniciarSesion = async ({ correo, contrasena } = {}) => {
+  if (!correo || !contrasena) {
+    throw new ErrorApp('Correo y contraseña son obligatorios', 400);
+  }
+
+  const usuario = await Usuario.findOne({ correo: String(correo).toLowerCase().trim() });
+  const coincide = usuario && await bcrypt.compare(String(contrasena), usuario.contrasenaHash);
+
+  if (!coincide) {
+    throw new ErrorApp('Credenciales incorrectas', 401);
+  }
+
+  if (usuario.estado !== 'activo') {
+    throw new ErrorApp('Tu cuenta está inactiva', 403);
+  }
+
+  return { usuario, token: generarToken(usuario) };
 };
 
 module.exports = { registrar, iniciarSesion };
