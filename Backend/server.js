@@ -3,7 +3,8 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./src/config/db');
-
+const adminRoutes = require('./src/routes/adminRoutes');
+const catalogoRoutes = require('./src/routes/catalogoRoutes');
 const app = express();
 
 app.use(cors());
@@ -17,7 +18,10 @@ const { noEncontrada, manejadorErrores } = require('./src/middlewares/manejadorE
 // ...rutas aquí...
 const authRoutes = require('./src/routes/authRoutes');
 
+
 app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api', catalogoRoutes);
 
 app.use(noEncontrada);
 app.use(manejadorErrores);
