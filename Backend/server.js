@@ -5,6 +5,7 @@ const cors = require('cors');
 const connectDB = require('./src/config/db');
 const adminRoutes = require('./src/routes/adminRoutes');
 const catalogoRoutes = require('./src/routes/catalogoRoutes');
+const matriculaRoutes = require('./src/routes/matriculaRoutes');
 const app = express();
 
 app.use(cors());
@@ -22,6 +23,7 @@ const authRoutes = require('./src/routes/authRoutes');
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api', catalogoRoutes);
+app.use('/api/matriculas', matriculaRoutes);
 
 app.use(noEncontrada);
 app.use(manejadorErrores);
