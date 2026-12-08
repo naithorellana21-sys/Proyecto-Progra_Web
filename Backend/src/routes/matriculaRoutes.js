@@ -9,6 +9,7 @@ router.use(autenticar, autorizarRoles('estudiante'));
 
 router.get('/me', envolver(matricula.miMatricula));
 router.get('/me/historial', envolver(matricula.historial));
+router.get('/me/ventana', envolver(matricula.miVentana));
 router.post('/validar', envolver(matricula.validar));
 router.post('/', envolver(matricula.confirmar));
 router.post('/:id/retiro', envolver(matricula.retirar));

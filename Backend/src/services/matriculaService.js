@@ -4,6 +4,7 @@ const Seccion = require('../models/Seccion');
 const Periodo = require('../models/Periodo');
 const EventoMatricula = require('../models/EventoMatricula');
 const ErrorApp = require('../utils/ErrorApp');
+const ventanaService = require('./ventanaService');
 
 const generarCodigo = () =>
   `MAT-${new Date().getFullYear()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
@@ -83,6 +84,8 @@ const evaluar = async (estudiante, seccionesIds) => {
   if (ahora < periodo.inicioMatricula || ahora > periodo.finMatricula) {
     throw new ErrorApp('El período de matrícula no está en curso en esta fecha', 409);
   }
+
+  await ventanaService.exigirVentana(estudiante, periodo);
 
   const secciones = await Seccion.find({ _id: { $in: ids } }).populate({
     path: 'asignaturaId',

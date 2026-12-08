@@ -15,6 +15,8 @@ const validarFechas = ({ inicioMatricula, finMatricula, fechaLimiteRetiro }) => 
 
 const listar = async () => Periodo.find().sort({ fechaInicio: -1 });
 
+const obtenerAbierto = async () => Periodo.findOne({ estado: 'abierto' });
+
 const crear = async (datos) => {
   const campos = tomarCampos(datos, CAMPOS);
 
@@ -55,4 +57,4 @@ const cambiarEstado = async (id, estado) => {
   return periodo;
 };
 
-module.exports = { listar, crear, actualizar, cambiarEstado };
+module.exports = { listar, obtenerAbierto, crear, actualizar, cambiarEstado };

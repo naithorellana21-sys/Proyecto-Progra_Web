@@ -11,7 +11,13 @@ const login = async (req, res) => {
 };
 
 const me = async (req, res) => {
-  res.status(200).json({ exito: true, usuario: req.usuario });
+  const usuario = await authService.poblar(req.usuario);
+  res.status(200).json({ exito: true, usuario });
 };
 
-module.exports = { registro, login, me };
+const actualizarMe = async (req, res) => {
+  const usuario = await authService.actualizarPerfil(req.usuario, req.body);
+  res.status(200).json({ exito: true, usuario });
+};
+
+module.exports = { registro, login, me, actualizarMe };

@@ -1,4 +1,5 @@
 const matriculaService = require('../services/matriculaService');
+const ventanaService = require('../services/ventanaService');
 
 const miMatricula = async (req, res) => {
   const matricula = await matriculaService.obtenerMia(req.usuario, req.query);
@@ -8,6 +9,11 @@ const miMatricula = async (req, res) => {
 const historial = async (req, res) => {
   const movimientos = await matriculaService.historial(req.usuario);
   res.status(200).json({ exito: true, movimientos });
+};
+
+const miVentana = async (req, res) => {
+  const resultado = await ventanaService.consultarEstudiante(req.usuario);
+  res.status(200).json({ exito: true, ...resultado });
 };
 
 const validar = async (req, res) => {
@@ -30,4 +36,4 @@ const comprobante = async (req, res) => {
   res.status(200).json({ exito: true, comprobante: datos });
 };
 
-module.exports = { miMatricula, historial, validar, confirmar, retirar, comprobante };
+module.exports = { miMatricula, historial, miVentana, validar, confirmar, retirar, comprobante };

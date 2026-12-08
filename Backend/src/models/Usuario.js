@@ -9,6 +9,7 @@ const usuarioSchema = new mongoose.Schema({
   carreraId: { type: mongoose.Schema.Types.ObjectId, ref: 'Carrera', required: true },
   rol: { type: String, enum: ['estudiante', 'administrador'], default: 'estudiante' },
   estado: { type: String, enum: ['activo', 'inactivo'], default: 'activo' },
+  indice: { type: Number, default: 0, min: 0, max: 100 },
   asignaturasAprobadasIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Asignatura' }]
 }, {
   collection: 'usuarios',

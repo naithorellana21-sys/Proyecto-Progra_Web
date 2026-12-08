@@ -66,4 +66,22 @@ const iniciarSesion = async ({ correo, contrasena } = {}) => {
   return { usuario, token: generarToken(usuario) };
 };
 
-module.exports = { registrar, iniciarSesion };
+const poblar = (usuario) =>
+  usuario.populate([
+    { path: 'carreraId', select: 'nombre codigo' },
+    { path: 'asignaturasAprobadasIds', select: 'codigo nombre creditos' }
+  ]);
+
+const actualizarPerfil = async (usuario, { nombres, apellidos } = {}) => {
+  if (!nombres || String(nombres).trim().length < 2 || !apellidos || String(apellidos).trim().length < 2) {
+    throw new ErrorApp('Los nombres y apellidos son obligatorios', 400);
+  }
+
+  usuario.nombres = String(nombres).trim();
+  usuario.apellidos = String(apellidos).trim();
+  await usuario.save();
+
+  return poblar(usuario);
+};
+
+module.exports = { registrar, iniciarSesion, actualizarPerfil, poblar };

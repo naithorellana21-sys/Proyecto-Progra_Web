@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del estudiante | Portal Académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark"><i class="bi bi-book"></i></span>
+      <span><span class="brand-name">Universidad</span><span class="brand-sub">Campus universitario</span></span>
+    </a>
+
+    <div class="sidebar-label">Mi campus</div>
+    <nav class="nav flex-column gap-1" id="sidebarNav" role="tablist">
+      <a class="nav-link active" href="#inicio" data-bs-toggle="pill" data-bs-target="#view-inicio" role="tab"><i class="bi bi-house-door"></i> Inicio</a>
+      <a class="nav-link" href="oferta.html"><i class="bi bi-book"></i> Oferta académica</a>
+      <a class="nav-link" href="#matricula" data-bs-toggle="pill" data-bs-target="#view-matricula" role="tab"><i class="bi bi-list-check"></i> Mi matrícula</a>
+      <a class="nav-link" href="#comprobantes" data-bs-toggle="pill" data-bs-target="#view-comprobantes" role="tab"><i class="bi bi-file-earmark-text"></i> Comprobantes</a>
+      <a class="nav-link" href="#historial" data-bs-toggle="pill" data-bs-target="#view-historial" role="tab"><i class="bi bi-clock-history"></i> Historial</a>
+      <a class="nav-link" href="#perfil" data-bs-toggle="pill" data-bs-target="#view-perfil" role="tab"><i class="bi bi-person"></i> Mi perfil</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-link" href="login.html"><i class="bi bi-box-arrow-left"></i> Cerrar sesión</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-menu d-lg-none" id="btnSidebar" type="button" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+      <div class="crumbs"><span class="d-none d-sm-inline">Portal del estudiante</span><i class="bi bi-chevron-right d-none d-sm-inline small"></i><strong id="topCarrera">—</strong></div>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="period-pill d-none d-sm-inline" id="topPeriodo">—</span>
+        <div class="user-chip">
+          <div class="text-end d-none d-md-block"><div class="u-name" id="topNombre">—</div><div class="u-sub" id="topCuenta"></div></div>
+          <div class="avatar" id="topAvatar">?</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="tab-content">
+
+        <section class="tab-pane fade show active" id="view-inicio" role="tabpanel">
+          <div class="eyebrow">Inicio</div>
+          <h1 class="page-title" id="saludo">Hola</h1>
+          <p class="page-sub" data-bind="sub-inicio"></p>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-label">Estado de la matrícula</div>
+                <div class="my-2"><span class="pill pill-muted" id="estadoPillInicio">—</span></div>
+                <div class="stat-note" data-bind="registro"></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-label">Créditos matriculados</div>
+                <div class="stat-value" data-bind="creditos-de">12 de 18</div>
+                <div class="stat-note" data-bind="num-asig">3 asignaturas</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-label">Fecha límite de retiro</div>
+                <div class="stat-value" data-bind="fecha-limite">—</div>
+                <div class="stat-note" data-bind="hora-limite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel mb-3" id="panelVentana">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <h2 class="panel-title mb-0">Mi ventana de matrícula</h2>
+              <span class="pill pill-muted" id="ventanaPill">—</span>
+            </div>
+            <div class="row g-3 align-items-center">
+              <div class="col-sm-3">
+                <div class="stat-label">Tu índice académico</div>
+                <div class="stat-value" id="ventanaIndice">—</div>
+              </div>
+              <div class="col-sm-9">
+                <div class="fw-semibold" id="ventanaTitulo">—</div>
+                <div class="small text-muted-ui" id="ventanaDetalle"></div>
+              </div>
+            </div>
+            <div class="table-responsive mt-3">
+              <table class="table table-ui">
+                <thead><tr><th>Día</th><th>Tanda y horario</th><th>Rango de índice</th><th>Estado</th></tr></thead>
+                <tbody id="tablaVentanas"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-lg-6">
+              <div class="panel h-100">
+                <h2 class="panel-title">Accesos rápidos</h2>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <a class="btn btn-primary" href="oferta.html">Ver oferta académica</a>
+                  <button class="btn btn-outline-ui" type="button" data-goto="matricula">Mi matrícula</button>
+                  <button class="btn btn-outline-ui" type="button" data-goto="comprobantes">Descargar comprobante</button>
+                </div>
+                <p class="small text-muted-ui mb-0" data-bind="nota-periodo"></p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="panel h-100">
+                <h2 class="panel-title">Actividad reciente</h2>
+                <div data-activity>
+                  <div class="activity-item"><i class="bi bi-check-circle-fill"></i>
+                    <div><div class="fw-semibold">Matrícula confirmada</div>
+                      <div class="small text-muted-ui">3 asignaturas · 12 créditos · 12 ene 2027, 10:42</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">Próximas clases</h2>
+            <div id="proximasClases">
+              <div class="schedule-row" data-enrolled="MAT201"><span class="schedule-day">LUN</span><span class="fw-semibold">Cálculo II</span><span class="schedule-time">08:00 – 10:00</span></div>
+              <div class="schedule-row" data-enrolled="INF210"><span class="schedule-day">MAR</span><span class="fw-semibold">Programación II</span><span class="schedule-time">10:00 – 12:00</span></div>
+              <div class="schedule-row" data-enrolled="MAT201"><span class="schedule-day">MIÉ</span><span class="fw-semibold">Cálculo II</span><span class="schedule-time">08:00 – 10:00</span></div>
+              <div class="schedule-row" data-enrolled="INF210"><span class="schedule-day">JUE</span><span class="fw-semibold">Programación II</span><span class="schedule-time">10:00 – 12:00</span></div>
+              <div class="schedule-row" data-enrolled="HUM110"><span class="schedule-day">VIE</span><span class="fw-semibold">Comunicación académica</span><span class="schedule-time">09:00 – 12:00</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="view-matricula" role="tabpanel">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <div class="eyebrow">Tu semestre, bajo control</div>
+              <h1 class="page-title">Mi matrícula</h1>
+              <p class="page-sub" data-bind="sub-matricula"></p>
+            </div>
+            <a class="btn btn-primary" href="oferta.html"><i class="bi bi-plus-lg me-1"></i> Agregar asignatura</a>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4"><div class="stat-card d-flex gap-3 align-items-center">
+              <div class="icon-tile"><i class="bi bi-book"></i></div>
+              <div><div class="stat-label">Asignaturas matriculadas</div><div class="stat-value" data-bind="num-asig">3 asignaturas</div><div class="stat-note">Todas con matrícula confirmada</div></div></div></div>
+            <div class="col-md-4"><div class="stat-card d-flex gap-3 align-items-center">
+              <div class="icon-tile"><i class="bi bi-pie-chart"></i></div>
+              <div><div class="stat-label">Carga académica</div><div class="stat-value" data-bind="creditos-label">12 créditos</div><div class="stat-note" data-bind="nota-max"></div></div></div></div>
+            <div class="col-md-4"><div class="stat-card d-flex gap-3 align-items-center">
+              <div class="icon-tile"><i class="bi bi-calendar-check"></i></div>
+              <div><div class="stat-label">Puedes realizar cambios hasta</div><div class="stat-value" data-bind="fecha-limite">—</div><div class="stat-note" data-bind="hora-limite"></div></div></div></div>
+          </div>
+
+          <div class="notice notice-info mb-3">
+            <i class="bi bi-info-circle"></i>
+            <div><strong data-bind="aviso-titulo">Tu matrícula está confirmada. Los cambios requieren una nueva confirmación.</strong>
+              Agregar o retirar una asignatura actualizará tu carga académica y generará un comprobante nuevo.</div>
+          </div>
+
+          <div class="panel mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2"><h2 class="section-title">Tu matrícula actual</h2><span class="pill pill-ok" data-bind="asig-count">3 matriculadas</span></div>
+              <button class="btn btn-outline-ui btn-sm" type="button" data-goto="comprobantes"><i class="bi bi-file-earmark-text me-1"></i> Ver comprobante</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-ui">
+                <thead><tr><th>Asignatura</th><th>Sección</th><th>Horario y aula</th><th>Créditos</th><th>Acciones</th></tr></thead>
+                <tbody id="tablaMatricula">
+                  <tr data-enrolled="MAT201" data-name="Cálculo II" data-section="A01" data-credits="4">
+                    <td><span class="code">MAT201</span><strong>Cálculo II</strong><span class="sub">Dra. Elena Vargas</span></td>
+                    <td>A01</td><td>Lun y mié · 08:00–10:00<span class="sub">Edificio A · Aula 204</span></td><td>4</td>
+                    <td><button class="link-action danger" type="button" data-bs-toggle="modal" data-bs-target="#modalRetiro">Retirar asignatura</button></td>
+                  </tr>
+                  <tr data-enrolled="INF210" data-name="Programación II" data-section="B02" data-credits="5">
+                    <td><span class="code">INF210</span><strong>Programación II</strong><span class="sub">Mg. Diego Salas</span></td>
+                    <td>B02</td><td>Mar y jue · 10:00–12:00<span class="sub">Edificio B · Lab. 302</span></td><td>5</td>
+                    <td><button class="link-action danger" type="button" data-bs-toggle="modal" data-bs-target="#modalRetiro">Retirar asignatura</button></td>
+                  </tr>
+                  <tr data-enrolled="HUM110" data-name="Comunicación académica" data-section="C01" data-credits="3">
+                    <td><span class="code">HUM110</span><strong>Comunicación académica</strong><span class="sub">Mg. Lucía Torres</span></td>
+                    <td>C01</td><td>Vie · 09:00–12:00<span class="sub">Edificio C · Aula 105</span></td><td>3</td>
+                    <td><button class="link-action danger" type="button" data-bs-toggle="modal" data-bs-target="#modalRetiro">Retirar asignatura</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between flex-wrap gap-2 small text-muted-ui mt-3">
+              <span data-bind="linea-registro"></span>
+              <strong class="text-dark" data-bind="total-label">Total matriculado: 12 créditos</strong>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-7">
+              <div class="panel h-100">
+                <h2 class="panel-title"><i class="bi bi-sliders me-2"></i>Cambia tu plan con claridad</h2>
+                <div class="activity-item"><i class="bi bi-check-circle"></i><div><div class="fw-semibold">Retirar una asignatura</div><div class="small text-muted-ui">Disponible hasta el <span data-bind="fecha-limite">—</span>. Requiere revisar el cambio y confirmarlo.</div></div></div>
+                <div class="activity-item"><i class="bi bi-check-circle"></i><div><div class="fw-semibold">Agregar una asignatura</div><div class="small text-muted-ui">Respeta los prerrequisitos, el horario y el máximo de <span data-bind="max-creditos">18</span> créditos.</div></div></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="panel h-100">
+                <h2 class="panel-title">Tu actividad reciente</h2>
+                <div data-activity>
+                  <div class="activity-item"><i class="bi bi-check-circle-fill"></i>
+                    <div><div class="fw-semibold">Matrícula confirmada</div>
+                      <div class="small text-muted-ui">3 asignaturas · 12 créditos<br>Comprobante MAT-2027-00184 · 12 ene 2027, 10:42</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="view-comprobantes" role="tabpanel">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 no-print">
+            <div>
+              <div class="eyebrow">Comprobante</div>
+              <h1 class="page-title">Comprobante de matrícula</h1>
+              <p class="page-sub">Documento generado al confirmar tu matrícula. Refleja tus asignaturas vigentes.</p>
+            </div>
+            <button class="btn btn-primary" type="button" id="btnImprimir"><i class="bi bi-download me-1"></i> Descargar comprobante</button>
+          </div>
+
+          <div class="notice notice-ok mb-3 no-print">
+            <i class="bi bi-check-circle-fill"></i>
+            <div><strong data-bind="notice-matricula">Matrícula confirmada · 12 créditos</strong><span class="small" data-bind="nota-matricula">3 asignaturas registradas el 12 de enero de 2027 a las 10:42.</span></div>
+          </div>
+
+          <article class="receipt">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div class="brand">
+                <span class="brand-mark"><i class="bi bi-book"></i></span>
+                <span><span class="brand-name">Universidad</span><span class="brand-sub">Campus universitario</span></span>
+              </div>
+              <div class="text-md-end small"><strong data-bind="num-comprobante">N.º —</strong><div class="text-muted-ui" id="fechaEmision">Emitido el 12 ene 2027 · 10:42</div></div>
+            </div>
+            <h2>Comprobante de matrícula</h2>
+            <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+              <span class="text-muted-ui small" data-bind="periodo-comprobante"></span>
+              <span class="pill pill-ok" id="estadoComprobante">Confirmada</span>
+            </div>
+
+            <div class="receipt-meta row g-3 mb-3">
+              <div class="col-sm-4"><div class="meta-label">Estudiante</div><div class="meta-value" data-bind="comp-estudiante">—</div><div class="small text-muted-ui" data-bind="comp-cuenta"></div></div>
+              <div class="col-sm-4"><div class="meta-label">Programa académico</div><div class="meta-value" data-bind="comp-carrera">—</div><div class="small text-muted-ui">Programa académico</div></div>
+              <div class="col-sm-4"><div class="meta-label">Estado del registro</div><div class="meta-value text-success" id="estadoRegistro">Confirmada</div><div class="small text-muted-ui">Matrícula vigente</div></div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-ui">
+                <thead><tr><th>Asignatura</th><th>Sección</th><th>Horario y aula</th><th class="text-end">Créditos</th></tr></thead>
+                <tbody id="tablaComprobante">
+                  <tr data-enrolled="MAT201"><td><span class="code">MAT201</span><strong>Cálculo II</strong><span class="sub">Dra. Elena Vargas</span></td><td>A01</td><td>Lun y mié · 08:00–10:00<span class="sub">Edificio A · Aula 204</span></td><td class="text-end">4</td></tr>
+                  <tr data-enrolled="INF210"><td><span class="code">INF210</span><strong>Programación II</strong><span class="sub">Mg. Diego Salas</span></td><td>B02</td><td>Mar y jue · 10:00–12:00<span class="sub">Edificio B · Lab. 302</span></td><td class="text-end">5</td></tr>
+                  <tr data-enrolled="HUM110"><td><span class="code">HUM110</span><strong>Comunicación académica</strong><span class="sub">Mg. Lucía Torres</span></td><td>C01</td><td>Vie · 09:00–12:00<span class="sub">Edificio C · Aula 105</span></td><td class="text-end">3</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mt-3">
+              <span class="small text-muted-ui" data-bind="resumen-comprobante">3 asignaturas · 3 secciones · Sin cruces de horario</span>
+              <span class="text-end"><span class="meta-label d-block">Total de créditos</span><span class="total-credits" data-bind="creditos">12</span></span>
+            </div>
+            <p class="small text-muted-ui mt-3 mb-0 d-none" id="notaRetiro"></p>
+          </article>
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 no-print" style="max-width:900px">
+            <span class="small text-muted-ui"><i class="bi bi-file-earmark-pdf me-1"></i> Comprobante_<span data-bind="codigo-matricula">pendiente</span>.pdf · Descarga disponible desde el diálogo de impresión</span>
+            <button class="btn btn-outline-ui btn-sm" type="button" data-goto="matricula">Ir a mi matrícula <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="view-historial" role="tabpanel">
+          <div class="eyebrow">Historial</div>
+          <h1 class="page-title">Historial académico</h1>
+          <p class="page-sub">Todas las asignaturas que has cursado, con el año y el período en que las llevaste, y los movimientos de tu matrícula.</p>
+
+          <ul class="nav nav-tabs-ui" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#hist-cursadas" type="button" role="tab">Asignaturas cursadas</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#hist-mov" type="button" role="tab">Movimientos de matrícula</button></li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="hist-cursadas" role="tabpanel">
+              <div class="row g-3 mb-3">
+                <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Créditos aprobados</div><div class="stat-value" data-bind="cred-aprobados">0</div></div></div>
+                <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Promedio general</div><div class="stat-value" data-bind="promedio">—</div></div></div>
+                <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Asignaturas aprobadas</div><div class="stat-value" data-bind="asig-aprobadas">0</div></div></div>
+                <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">En curso</div><div class="stat-value" data-bind="num-curso">3</div></div></div>
+              </div>
+              <div class="panel">
+                <div class="filter-bar mb-3">
+                  <div class="search"><i class="bi bi-search"></i><input type="search" class="form-control" id="histBuscar" placeholder="Buscar por código o nombre"></div>
+                  <select class="form-select w-auto" id="histAnio"><option value="">Todos los años</option><option>2026</option><option>2027</option></select>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-ui">
+                    <thead><tr><th>Código</th><th>Asignatura</th><th>Créd.</th><th>Sección</th><th>Año</th><th>Período</th><th>Calificación</th><th>Observación</th></tr></thead>
+                    <tbody id="tablaHistorial">
+                      <tr data-year="2026"><td>FIL101</td><td>Filosofía I</td><td>3</td><td>A01</td><td>2026</td><td>1</td><td>96</td><td><span class="pill pill-ok">Aprobada</span></td></tr>
+                      <tr data-year="2026"><td>HUM100</td><td>Redacción académica</td><td>3</td><td>B01</td><td>2026</td><td>1</td><td>92</td><td><span class="pill pill-ok">Aprobada</span></td></tr>
+                      <tr data-year="2026"><td>MAT101</td><td>Cálculo I</td><td>4</td><td>A02</td><td>2026</td><td>1</td><td>89</td><td><span class="pill pill-ok">Aprobada</span></td></tr>
+                      <tr data-year="2026"><td>INF110</td><td>Programación I</td><td>5</td><td>B01</td><td>2026</td><td>2</td><td>85</td><td><span class="pill pill-ok">Aprobada</span></td></tr>
+                      <tr data-year="2026"><td>FIS101</td><td>Física I</td><td>4</td><td>A01</td><td>2026</td><td>2</td><td>78</td><td><span class="pill pill-ok">Aprobada</span></td></tr>
+                      <tr data-year="2027" data-hist="MAT201"><td>MAT201</td><td>Cálculo II</td><td>4</td><td>A01</td><td>2027</td><td>1</td><td>—</td><td><span class="pill pill-info">En curso</span></td></tr>
+                      <tr data-year="2027" data-hist="INF210"><td>INF210</td><td>Programación II</td><td>5</td><td>B02</td><td>2027</td><td>1</td><td>—</td><td><span class="pill pill-info">En curso</span></td></tr>
+                      <tr data-year="2027" data-hist="HUM110"><td>HUM110</td><td>Comunicación académica</td><td>3</td><td>C01</td><td>2027</td><td>1</td><td>—</td><td><span class="pill pill-info">En curso</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="empty-state d-none" id="histVacio"><i class="bi bi-search"></i><strong>Sin resultados</strong>Prueba con otro código, nombre o año.</div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="hist-mov" role="tabpanel">
+              <div class="panel">
+                <div class="table-responsive">
+                  <table class="table table-ui">
+                    <thead><tr><th>Fecha</th><th>Acción</th><th>Asignatura</th><th>Sección</th><th>Estado</th></tr></thead>
+                    <tbody id="tablaMovimientos">
+                      <tr><td>12 ene 2027, 10:42</td><td>Matrícula confirmada</td><td>MAT201 · Cálculo II</td><td>A01</td><td><span class="pill pill-ok">Registrada</span></td></tr>
+                      <tr><td>12 ene 2027, 10:42</td><td>Matrícula confirmada</td><td>INF210 · Programación II</td><td>B02</td><td><span class="pill pill-ok">Registrada</span></td></tr>
+                      <tr><td>12 ene 2027, 10:42</td><td>Matrícula confirmada</td><td>HUM110 · Comunicación académica</td><td>C01</td><td><span class="pill pill-ok">Registrada</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="view-perfil" role="tabpanel">
+          <div class="eyebrow">Mi perfil</div>
+          <h1 class="page-title">Mi perfil</h1>
+          <p class="page-sub">Actualiza los datos que tienes permitido modificar.</p>
+
+          <form class="panel" id="formPerfil" style="max-width:620px" novalidate>
+            <div class="mb-3"><label class="form-label" for="pfNombres">Nombres</label>
+              <input class="form-control" id="pfNombres" required><div class="invalid-feedback">Ingresa tus nombres.</div></div>
+            <div class="mb-3"><label class="form-label" for="pfApellidos">Apellidos</label>
+              <input class="form-control" id="pfApellidos" required><div class="invalid-feedback">Ingresa tus apellidos.</div></div>
+            <div class="mb-3"><label class="form-label" for="pfCorreo">Correo institucional (no editable)</label>
+              <input class="form-control" id="pfCorreo" readonly></div>
+            <div class="mb-3"><label class="form-label" for="pfCuenta">Número de cuenta (no editable)</label>
+              <input class="form-control" id="pfCuenta" readonly></div>
+            <div class="mb-3"><label class="form-label" for="pfCarrera">Carrera (no editable)</label>
+              <input class="form-control" id="pfCarrera" readonly></div>
+            <div class="mb-4"><label class="form-label" for="pfIndice">Índice académico (no editable)</label>
+              <input class="form-control" id="pfIndice" readonly></div>
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+          </form>
+        </section>
+
+      </div>
+
+      <footer class="page-footer">© 2027 Universidad · Portal Académico</footer>
+    </main>
+  </div>
+</div>
+
+<div class="modal fade" id="modalRetiro" tabindex="-1" aria-labelledby="retiroTitulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-2">
+      <div class="modal-body">
+        <h2 class="modal-title mb-2" id="retiroTitulo">¿Retirar <span id="retiroNombre"></span>?</h2>
+        <p class="text-muted-ui mb-4" id="retiroDetalle"></p>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-ui" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarRetiro">Retirar asignatura</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastZone"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -22,6 +22,15 @@ router.post('/periodos', envolver(admin.crearPeriodo));
 router.put('/periodos/:id', envolver(admin.actualizarPeriodo));
 router.patch('/periodos/:id/estado', envolver(admin.estadoPeriodo));
 
+router.get('/ventanas', envolver(admin.listarVentanas));
+router.post('/ventanas', envolver(admin.crearVentana));
+router.put('/ventanas/:id', envolver(admin.actualizarVentana));
+router.patch('/ventanas/:id/estado', envolver(admin.estadoVentana));
+router.delete('/ventanas/:id', envolver(admin.eliminarVentana));
+
+router.get('/estudiantes', envolver(admin.listarEstudiantes));
+router.patch('/estudiantes/:id/indice', envolver(admin.asignarIndice));
+
 router.get('/reportes/secciones', envolver(admin.reporteSecciones));
 
 module.exports = router;

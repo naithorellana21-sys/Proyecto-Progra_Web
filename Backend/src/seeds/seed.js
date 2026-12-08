@@ -7,6 +7,8 @@ const Usuario = require('../models/Usuario');
 const Asignatura = require('../models/Asignatura');
 const Periodo = require('../models/Periodo');
 const Seccion = require('../models/Seccion');
+const VentanaMatricula = require('../models/VentanaMatricula');
+const { aFechaLocal, partesLocales } = require('../utils/zonaHoraria');
 const Matricula = require('../models/Matricula');
 const EventoMatricula = require('../models/EventoMatricula');
 
@@ -19,6 +21,7 @@ const sembrar = async () => {
   await Promise.all([
     EventoMatricula.deleteMany({}),
     Matricula.deleteMany({}),
+    VentanaMatricula.deleteMany({}),
     Seccion.deleteMany({}),
     Periodo.deleteMany({}),
     Asignatura.deleteMany({}),
@@ -94,6 +97,15 @@ const sembrar = async () => {
     { dia: 'jueves', horaInicio: '10:00', horaFin: '12:00' }
   ], 'A-204', 1, 1);
 
+  const crearVentana = (indiceMinimo, indiceMaximo, inicio, fin) =>
+    VentanaMatricula.create({ periodoId: periodo._id, indiceMinimo, indiceMaximo, inicio, fin });
+
+  const diaLocal = (n) => partesLocales(new Date(Date.now() + n * 24 * 60 * 60 * 1000)).fecha;
+
+  await crearVentana(90, 100, aFechaLocal(diaLocal(-1), '00:00:00'), aFechaLocal(diaLocal(-1), '23:59:59'));
+  await crearVentana(75, 89.99, aFechaLocal(diaLocal(0), '00:00:00'), aFechaLocal(diaLocal(2), '23:59:59'));
+  await crearVentana(0, 74.99, aFechaLocal(diaLocal(3), '09:00:00'), aFechaLocal(diaLocal(3), '23:59:59'));
+
   await Usuario.create({
     nombres: 'Administrador',
     apellidos: 'Académico',
@@ -112,6 +124,7 @@ const sembrar = async () => {
     contrasenaHash: await bcrypt.hash('Estudiante123', 10),
     carreraId: carrera._id,
     rol: 'estudiante',
+    indice: 85,
     asignaturasAprobadasIds: [prg101._id]
   });
 
