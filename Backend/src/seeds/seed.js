@@ -104,7 +104,7 @@ const sembrar = async () => {
 
   await crearVentana(90, 100, aFechaLocal(diaLocal(-1), '00:00:00'), aFechaLocal(diaLocal(-1), '23:59:59'));
   await crearVentana(75, 89.99, aFechaLocal(diaLocal(0), '00:00:00'), aFechaLocal(diaLocal(2), '23:59:59'));
-  await crearVentana(0, 74.99, aFechaLocal(diaLocal(3), '09:00:00'), aFechaLocal(diaLocal(3), '23:59:59'));
+  await crearVentana(0, 59.99, aFechaLocal(diaLocal(3), '09:00:00'), aFechaLocal(diaLocal(3), '23:59:59'));
 
   await Usuario.create({
     nombres: 'Administrador',
