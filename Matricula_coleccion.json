@@ -70,6 +70,10 @@
     {
       "key": "fecha_ventana",
       "value": ""
+    },
+    {
+      "key": "ventana_seed_id",
+      "value": ""
     }
   ],
   "item": [
@@ -1091,7 +1095,54 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Devuelve la lista de ventanas', () => pm.expect(pm.response.json().ventanas).to.be.an('array'));"
+                  "pm.test('Devuelve la lista de ventanas', () => pm.expect(pm.response.json().ventanas).to.be.an('array'));",
+                  "const base = (pm.response.json().ventanas || []).find(v => v.estado === 'activa' && v.indiceMinimo <= 74.5 && v.indiceMaximo >= 60);",
+                  "if (base) pm.collectionVariables.set('ventana_seed_id', base._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Liberar rango (desactivar ventana base del seed)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/ventanas/{{ventana_seed_id}}/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "ventanas",
+                "{{ventana_seed_id}}",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"inactiva\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rango liberado (200) o ya estaba libre (404)', () => pm.expect([200, 404]).to.include(pm.response.code));"
                 ]
               }
             }
